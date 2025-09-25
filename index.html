@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHERLOK COIN Clicker</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0d1117, #1f2937);
+      color: white;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Баланс */
+    #balance {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 28px;
+      font-weight: bold;
+      background: rgba(0,0,0,0.5);
+      padding: 10px 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px gold;
+    }
+
+    /* Центрована монета */
+    .coin {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: url("https://i.ibb.co/Lz8C7rbP/images.jpg") no-repeat center/cover;
+      box-shadow: 0 0 25px rgba(255,215,0,0.7);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .coin:active {
+      transform: translate(-50%, -50%) scale(0.9);
+      box-shadow: 0 0 40px rgba(255,215,0,1);
+    }
+
+    /* Меню справа */
+    .shop {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 250px;
+      height: 100%;
+      background: rgba(20,20,20,0.95);
+      border-left: 2px solid gold;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-y: auto;
+    }
+
+    .shop h2 {
+      text-align: center;
+      margin-bottom: 15px;
+      color: gold;
+    }
+
+    .shop button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background: gold;
+      color: black;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .shop button:hover {
+      background: orange;
+    }
+
+    /* Повідомлення з кодом */
+    #message {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 18px;
+      background: rgba(0,0,0,0.8);
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255,215,0,0.6);
+      display: none;
+    }
+
+    #code {
+      font-size: 22px;
+      font-weight: bold;
+      color: gold;
+    }
+
+    /* Адаптивність */
+    @media (max-width: 768px) {
+      .coin {
+        width: 150px;
+        height: 150px;
+      }
+      .shop {
+        width: 180px;
+        padding: 10px;
+      }
+      .shop button {
+        font-size: 14px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="balance">SHERLOK COIN: 0</div>
+  <div class="coin" id="coin"></div>
+
+  <div class="shop">
+    <h2>Послуги</h2>
+    <button onclick="buyService('Снос', 100000)">Снос — 100.000</button>
+    <button onclick="buyService('Деф', 500000)">Деф — 500.000</button>
+    <button onclick="buyService('Софт', 400000)">Сносер — 400.000</button>
+    <button onclick="buyService('Обучение', 700000)">Обучение — 700.000</button>
+  </div>
+
+  <div id="message">
+    Ваш код: <span id="code"></span><br>
+    напишите код пользователю <b> @mr_sherlok и он выдаст вам услугу </b>
+  </div>
+
+  <script>
+    let coins = parseFloat(localStorage.getItem("coins")) || 0;
+    const balanceEl = document.getElementById("balance");
+    const coinEl = document.getElementById("coin");
+    const messageEl = document.getElementById("message");
+    const codeEl = document.getElementById("code");
+
+    function updateBalance() {
+      balanceEl.textContent = "SHERLOK COIN: " + coins.toFixed(0);
+      localStorage.setItem("coins", coins);
+    }
+
+    coinEl.addEventListener("click", () => {
+      coins += 1;
+      updateBalance();
+    });
+
+    function buyService(service, cost) {
+      if (coins >= cost) {
+        coins -= cost;
+        updateBalance();
+        let randomCode = Math.random().toString(36).substring(2, 15).toUpperCase();
+        codeEl.textContent = randomCode;
+        messageEl.style.display = "block";
+        setTimeout(() => {
+          messageEl.style.display = "none";
+        }, 8000);
+      } else {
+        alert("недостаточно монет для покупки " + service);
+      }
+    }
+
+    updateBalance();
+  </script>
+</body>
+</html>
